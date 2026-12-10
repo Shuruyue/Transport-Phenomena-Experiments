@@ -78,8 +78,8 @@ L += ["", "## Week 2: ethanol evaporation", "",
       f"- D_AB ethanol-air at 25 °C: Fuller {D_F:.3e}, Chapman-Enskog {D_CE:.3e} m²/s",
       f"- P_sat(25 °C) = {ETHANOL.psat(T_INF) / 1e3:.2f} kPa (y_s = {y_s:.3f}); "
       f"P_sat(10 °C) = {ETHANOL.psat(c_to_k(10)) / 1e3:.2f} kPa",
-      f"- dew point of 25 °C air at 60 % / 70 % RH: {dew_point(0.6, T_INF, ATM) - 273.15:.1f} / "
-      f"{dew_point(0.7, T_INF, ATM) - 273.15:.1f} °C", ""]
+      f"- dew point of 25 °C air at 60 % / 70 % / 80 % RH: {dew_point(0.6, T_INF, ATM) - 273.15:.1f} / "
+      f"{dew_point(0.7, T_INF, ATM) - 273.15:.1f} / {dew_point(0.8, T_INF, ATM) - 273.15:.1f} °C", ""]
 
 R_d, m0 = 0.045, 20e-6 * ETHANOL.rho(T_INF)
 amb = ev.Ambient(T_INF, T_INF, ATM, 0.0)
@@ -117,5 +117,5 @@ for d_mm, z0 in ((12, 0.03), (12, 0.05), (16, 0.03), (16, 0.05)):
 
 out = Path("docs/design_estimates.md")
 out.parent.mkdir(exist_ok=True)
-out.write_text("\n".join(L) + "\n", encoding="utf-8")
+out.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 print("\n".join(L))

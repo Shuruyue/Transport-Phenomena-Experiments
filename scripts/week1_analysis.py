@@ -257,7 +257,7 @@ def main():
         print(f"cooling: {run['name']}")
         results["cooling"][run["name"]] = cooling_run(run, rods[run["rod"]], env, an, syn, out, truth)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "week1_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (out / "week1_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8", newline="\n")
     write_summary(results, out / "summary.md")
     print(f"results in {out}/")
 
@@ -297,7 +297,7 @@ def write_summary(r, path):
         t2 = c["time_to_within_2K_s_measured"]
         L.append(f"| {n} | {c['tau_s']:.1f} ± {c['tau_ci95_s']:.1f} | {c['h_avg_total_W_m2K']:.1f} "
                  f"| {c['biot']:.1e} | {extra} | {U} | {t2 if t2 is not None else 'not reached'} |")
-    Path(path).write_text("\n".join(L) + "\n", encoding="utf-8")
+    Path(path).write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

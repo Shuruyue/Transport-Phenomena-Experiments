@@ -27,7 +27,7 @@ Cooling of the whole stainless (304) rod from a uniform 100 °C (lumped, V/A = D
 
 - D_AB ethanol-air at 25 °C: Fuller 1.234e-05, Chapman-Enskog 1.188e-05 m²/s
 - P_sat(25 °C) = 7.83 kPa (y_s = 0.077); P_sat(10 °C) = 3.11 kPa
-- dew point of 25 °C air at 60 % / 70 % RH: 16.7 / 19.2 °C
+- dew point of 25 °C air at 60 % / 70 % / 80 % RH: 16.7 / 19.2 / 21.3 °C
 
 Open dish 9 cm across, liquid level with the rim, 20 mL (15.7 g) of ethanol, dry air, radiation ε = 0.95, no heat from the table (upper bound on cooling).
 

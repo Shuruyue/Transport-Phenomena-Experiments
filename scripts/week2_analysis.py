@@ -286,7 +286,7 @@ def main():
         results["dish"][run["name"]] = dish_run(run, cfg, amb, diff, an, rng, syn, out, fitted, truth)
     results["analogy_week1_to_week2"] = analogy_check(cfg, results["dish"], amb, diff, an)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "week2_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (out / "week2_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8", newline="\n")
     write_summary(results, out / "summary.md")
     print(f"results in {out}/")
 
@@ -339,7 +339,7 @@ def write_summary(r, path):
                  f"({v['kc_predicted_range_m_s'][0] * 1e3:.2f}-{v['kc_predicted_range_m_s'][1] * 1e3:.2f}); "
                  f"Week 2 fit gives {v['kc_week2_fitted_m_s'] * 1e3:.2f} mm/s "
                  f"(ratio {v['measured_over_predicted']:.2f}).")
-    Path(path).write_text("\n".join(L) + "\n", encoding="utf-8")
+    Path(path).write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -166,6 +166,6 @@ ax.set(xlabel="t [min]", ylabel="liquid temperature [°C]",
 ax.legend(fontsize=8)
 save(fig, OUT / "evaporative_cooling.png", synthetic=False)
 
-(OUT / "verification.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+(OUT / "verification.json").write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
 for k, v in summary.items():
     print(f"{k}: {v}")

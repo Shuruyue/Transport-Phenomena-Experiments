@@ -11,6 +11,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 plt.rcParams.update({
+    # matplotlib's own font, the same on every machine: the figures redraw identically wherever they are rebuilt
+    "font.family": "DejaVu Sans",
     "figure.dpi": 110, "savefig.dpi": 160, "font.size": 10, "axes.grid": True,
     "grid.alpha": 0.3, "axes.spines.top": False, "axes.spines.right": False,
     "legend.frameon": False,

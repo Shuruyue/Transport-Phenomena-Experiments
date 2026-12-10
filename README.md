@@ -51,7 +51,8 @@ From `python scripts/design_estimates.py` (full tables in [`docs/design_estimate
 - **Fast cooling needs fast sampling.** With a fan, τ ≈ 40-70 s; readings every 30 s are too sparse,
   so temperatures are read from video at ≤ 5 s.
 - **Evaporating ethanol cools itself to 6-11 °C.** Its vapour pressure there is 30-40 % of the
-  25 °C value; assuming the liquid stays at room temperature over-predicts the rate 2-3 times.
+  25 °C value; assuming the liquid stays at room temperature over-predicts the rate 2.3 times in still
+  air and 3.2-3.5 times with a fan.
 - **Still air is not "natural convection" in the usual sense.** Ethanol vapour is heavier than air
   and the surface is cold, so the layer is stable ($Sh = 0.52Ra^{1/5}$).
 - **Humid air condenses into cold ethanol.** In Taiwan's typical 60-80 % RH the dew point (17-21 °C)
@@ -77,7 +78,7 @@ the report has to say so.
 git clone https://github.com/Shuruyue/Transport-Phenomena-Experiments.git
 cd Transport-Phenomena-Experiments
 pip install -r requirements-lock.txt && pip install -e . --no-deps
-pytest -q                                   # 47 tests, ~10 s
+pytest -q                                   # 47 tests, ~15 s
 python scripts/verify.py                    # verification figures
 python scripts/design_estimates.py          # docs/design_estimates.md
 python scripts/make_synthetic_data.py       # pipeline test data

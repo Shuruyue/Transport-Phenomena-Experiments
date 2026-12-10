@@ -89,7 +89,7 @@ def write_table(path, columns, header_comment):
     assert all(len(columns[c]) == n for c in names)
     with path.open("w", newline="", encoding="utf-8") as f:
         f.write(f"# {header_comment}\n")
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")  # LF like the comment line, on every platform
         w.writerow(names)
         for i in range(n):
             w.writerow([f"{columns[c][i]:.6g}" for c in names])
