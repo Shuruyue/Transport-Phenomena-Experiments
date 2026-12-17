@@ -4,8 +4,8 @@
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-Models, inverse analysis and verification for the two self-study assignments of **Transport
-Phenomena II** (Yuan Ze University, CEMS): a metal rod heated in boiling water and cooled in air
+Models, inverse analysis and verification for the two self-study assignments of a **Transport
+Phenomena II** course: a metal rod heated in boiling water and cooled in air
 (Week 1, heat transfer), and evaporation of ethanol from a tube and an open dish (Week 2, mass transfer).
 
 > **Status:** code, verification and the full pipeline are done; the experiments are not yet.
@@ -139,7 +139,7 @@ resistance, NRTL and water uptake, and how the uncertainty is reported.
 - R. B. Bird, W. E. Stewart, E. N. Lightfoot, *Transport Phenomena*, 2nd ed. (Chapman-Enskog, Stefan diffusion).
 - B. E. Poling, J. M. Prausnitz, J. P. O'Connell, *The Properties of Gases and Liquids*, 5th ed. (Lennard-Jones parameters, Watson correlation).
 - NRTL parameters for ethanol-water: Aspen Plus databank (DDB), tabulated in Beneke et al., *Understanding Distillation Using Column Profile Maps*, Wiley 2013; see [Ethanol-Water-VLE](https://github.com/Shuruyue/Ethanol-Water-VLE).
-- TP2 lecture notes (Dr. Ercan): Lectures 3, 5, 6-7, 10, 11-13.
+- Course lecture notes (Transport Phenomena II): Lectures 3, 5, 6-7, 10, 11-13.
 
 ## License
 
