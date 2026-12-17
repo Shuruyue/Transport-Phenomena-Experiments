@@ -205,12 +205,16 @@ def dish_run(run, cfg, amb, diff, an, rng, syn, out, fitted, truth):
         dry = ev.simulate_evaporation(long_t, n_E, n_W, T0, fdish, replace(amb, RH=0.0), fmodel, diff,
                                       act, True, False, an["recess_model"], 0.02)
         m_pred = np.interp(t, pred.t, pred.mass)
-        # at t = 8 h exactly (the simulated span may be longer; if the liquid dried to
-        # 2 % before 8 h, the value at that moment)
+        # The state at t = 8 h exactly (the simulated span may be longer). If the model
+        # reaches the 2 % stop before 8 h there is no 8 h state: interpolating would just
+        # repeat the state at the stop, so report the time to 2 % instead.
+        dried = pred.stopped_at is not None and pred.stopped_at <= 8 * 3600
         res.update({"multiplier_from": run["multiplier_from"], "multiplier": mult,
                     "rms_mass_error_g": float(np.sqrt(np.mean((m_pred - m) ** 2)) * 1e3),
-                    "residual_liquid_after_8h_g": float(np.interp(8 * 3600, pred.t, pred.mass) * 1e3),
-                    "x_E_after_8h": float(np.interp(8 * 3600, pred.t, pred.x_E))})
+                    "t_98pct_model_h": None if pred.stopped_at is None else pred.stopped_at / 3600,
+                    "residual_liquid_after_8h_g":
+                        None if dried else float(np.interp(8 * 3600, pred.t, pred.mass) * 1e3),
+                    "x_E_after_8h": None if dried else float(np.interp(8 * 3600, pred.t, pred.x_E))})
         curves = [(raoult, ":", COLORS["alt"], "Raoult's law (γ = 1)"),
                   (dry, "--", COLORS["aux2"], "NRTL, dry air (no water uptake)"),
                   (pred, "-", COLORS["model"], f"NRTL + humid air, k_c from {run['multiplier_from']}")]
@@ -332,8 +336,11 @@ def write_summary(r, path):
               "| run | k_c from | rms mass error [g] | liquid left after 8 h [g] | x_E after 8 h |",
               "|---|---|---|---|---|"]
         for n, d in aq.items():
-            L.append(f"| {n} | {d['multiplier_from']} | {d['rms_mass_error_g']:.2f} "
-                     f"| {d['residual_liquid_after_8h_g']:.2f} | {d['x_E_after_8h']:.3f} |")
+            if d["residual_liquid_after_8h_g"] is None:  # model reached 2 % before 8 h
+                left = f"2 % left at {d['t_98pct_model_h']:.2f} h | -"
+            else:
+                left = f"{d['residual_liquid_after_8h_g']:.2f} | {d['x_E_after_8h']:.3f}"
+            L.append(f"| {n} | {d['multiplier_from']} | {d['rms_mass_error_g']:.2f} | {left} |")
     L += ["", "## Heat-mass analogy across the two assignments", ""]
     a = r["analogy_week1_to_week2"]
     if "status" in a:
