@@ -156,6 +156,7 @@
       "multiplier_from": "ethanol-fan-low-1",
       "multiplier": 1.0950772420080408,
       "rms_mass_error_g": 0.011086093635548893,
+      "t_98pct_model_h": null,
       "residual_liquid_after_8h_g": 4.005834553688301,
       "x_E_after_8h": 6.548655075219669e-06
     }
