@@ -19,8 +19,9 @@ physics differs (scientific-coding rule: shared code for shared parts):
     ventilates the recess (less resistance than the layer), while in still air
     the 2D diffusion solution (diffusion2d.py) slows evaporation slightly MORE
     than the 1D layer, because the wall blocks the flux that concentrates at the
-    edge of the liquid (rate 2-3 % below the 1D estimate for h_r/R = 0.05-0.5,
-    figures/verification/verification.json). Use a shallow dish filled close to
+    edge of the liquid (rate 2-3 % below the 1D estimate for h_r/R = 0.05-0.5;
+    2D: recess_factor_2D in figures/verification/verification.json, 1D:
+    diffusion2d.series_resistance_estimate). Use a shallow dish filled close to
     the rim so this term stays small;
   * the surface energy balance (evaporative cooling), h from Chilton-Colburn:
         (sum n_i M_i c_p,i + C_dish) dT_s/dt = (h_eff A + UA_b)(T_inf - T_s)

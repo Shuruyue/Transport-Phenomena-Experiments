@@ -36,7 +36,7 @@ Every solver is checked against an exact solution or a conservation law
 | 2D axisymmetric diffusion from a disk | Weber, $\dot m = 4DR\Delta c$ | 3.993 vs 4 (0.18 %), converging from below as the cells at the edge singularity shrink |
 | Coupled evaporation ODE | independent wet-bulb root | steady liquid temperature equal to 2e-5 K |
 | NRTL ethanol-water | azeotrope from [Ethanol-Water-VLE](https://github.com/Shuruyue/Ethanol-Water-VLE) | x₁ = 0.897, 78.17 °C reproduced |
-| Every fit | synthetic data with known truth, generated with the fitted model's form | parameters recovered within their 95 % intervals (`tests/test_inverse.py`); the steady-profile interval covers the truth in 95 % of 400 noise seeds (`tests/test_coverage.py`) |
+| Every fit | synthetic data with known truth, generated with the fitted model's form | parameters recovered within their 95 % intervals (`tests/test_inverse.py`); the steady-profile interval covers the truth in 379 of 400 noise seeds, 94.75 % (`tests/test_coverage.py`) |
 
 ![FV rod vs exact fin solutions](figures/verification/fin_solver.png)
 ![Disk diffusion and recess effect](figures/verification/dish_diffusion.png)
