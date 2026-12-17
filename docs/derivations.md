@@ -154,7 +154,8 @@ gas in the recess as a stagnant 1D layer, and it is not a bound either way. In s
 axisymmetric diffusion solution (`diffusion2d.py`) slows evaporation slightly **more** than the 1D
 estimate: over a flush disk the flux concentrates at the edge, and that is exactly where the dry wall
 blocks it (rate 0.863 vs 0.887 of the flush rate at $h_r = 0.1R$, 0.596 vs 0.611 at $h_r = 0.5R$;
-`figures/verification/verification.json`, `figures/verification/dish_diffusion.png`). Flowing air
+2D: `recess_factor_2D` in `figures/verification/verification.json`, 1D: `series_resistance_estimate`
+in `diffusion2d.py`, both plotted in `figures/verification/dish_diffusion.png`). Flowing air
 ventilates a shallow recess, which works the other way. Practical consequence: use a shallow dish filled
 near the rim, so that the term stays small whichever way it errs.
 
