@@ -33,10 +33,10 @@ Every solver is checked against an exact solution or a conservation law
 | 1D finite-volume rod (steady, transient, base heat rate) | analytical fin and series solutions | observed order 1.99 / 2.10 / 2.00 |
 | Lumped cooling with h(T) and radiation | exponential solution; energy balance | agreement to 1e-7 K; energy closes to 1e-6 |
 | Stefan tube, transient PDE with moving interface | pseudo-steady $z^2 - z_0^2 = Kt$ | slope K within 0.2 %; offset 1.7 µm (estimate 1.9 µm) out of a 12 mm drop |
-| 2D axisymmetric diffusion from a disk | Weber, $\dot m = 4DR\Delta c$ | 3.993 vs 4 (0.18 %), first-order convergence from the edge singularity |
+| 2D axisymmetric diffusion from a disk | Weber, $\dot m = 4DR\Delta c$ | 3.993 vs 4 (0.18 %), converging from below as the cells at the edge singularity shrink |
 | Coupled evaporation ODE | independent wet-bulb root | steady liquid temperature equal to 2e-5 K |
 | NRTL ethanol-water | azeotrope from [Ethanol-Water-VLE](https://github.com/Shuruyue/Ethanol-Water-VLE) | x₁ = 0.897, 78.17 °C reproduced |
-| Every fit | synthetic data with known truth | parameters recovered within their intervals (`tests/test_inverse.py`) |
+| Every fit | synthetic data with known truth, generated with the fitted model's form | parameters recovered within their 95 % intervals (`tests/test_inverse.py`); the steady-profile interval covers the truth in 95 % of 400 noise seeds (`tests/test_coverage.py`) |
 
 ![FV rod vs exact fin solutions](figures/verification/fin_solver.png)
 ![Disk diffusion and recess effect](figures/verification/dish_diffusion.png)
@@ -63,6 +63,10 @@ From `python scripts/design_estimates.py` (full tables in [`docs/design_estimate
 `config/synthetic/` describes the planned set-up and a hidden `[truth]`. The data are generated with a
 richer model than the analysis fits (finer grid, h(T), radiation, k and D different from the handbook,
 an anemometer reading that is slightly off), so the test is not circular.
+The exception is the correlation-shaped transient fit of Week 1, which has the generator's form and
+returns k almost exactly: it shows that the pipeline works, not that the correlation is right. The
+constant-h fit has a different form, and its 95 % interval for k misses the truth (aluminium
+157.2 ± 1.0 vs 153.6 W/m K); that gap is the model-form spread reported next to it.
 
 ![Synthetic Week 1 heating run](results/synthetic/week1/stainless-heating-1.png)
 ![Synthetic Week 2 still-air run](results/synthetic/week2/ethanol-still-1.png)
@@ -78,7 +82,7 @@ the report has to say so.
 git clone https://github.com/Shuruyue/Transport-Phenomena-Experiments.git
 cd Transport-Phenomena-Experiments
 pip install -r requirements-lock.txt && pip install -e . --no-deps
-pytest -q                                   # 47 tests, ~15 s
+pytest -q                                   # 49 tests, ~15 s
 python scripts/verify.py                    # verification figures
 python scripts/design_estimates.py          # docs/design_estimates.md
 python scripts/make_synthetic_data.py       # pipeline test data
@@ -113,7 +117,7 @@ scripts/   verify.py, design_estimates.py, make_synthetic_data.py, week1_analysi
 config/    week1.toml, week2.toml (to fill in), synthetic/ (pipeline test)
 data/      templates/, raw/ (your measurements), synthetic/
 docs/      derivations.md, design_estimates.md, lab_guide.md
-tests/     47 tests: exact solutions, convergence orders, conservation, parameter recovery
+tests/     49 tests: exact solutions, convergence orders, conservation, parameter recovery, interval coverage
 ```
 
 Units are SI inside the package; lab units (°C, cm, g, min) are converted only in `build.py`, `io.py`

@@ -10,7 +10,7 @@ and **must not be handed in as experimental results**.
 
 ```bash
 pip install -r requirements-lock.txt && pip install -e . --no-deps
-pytest -q                            # all 47 tests pass: the code works
+pytest -q                            # all 49 tests pass: the code works
 python scripts/design_estimates.py   # design tables → docs/design_estimates.md
 ```
 
@@ -43,6 +43,9 @@ Entries that are easy to get wrong:
 - `emissivity`: about 0.95 under black tape, 0.1–0.4 for bare stainless steel; give the low and high
   values in `emissivity_range` for the uncertainty analysis.
 - `steady_window_s`: the part of the heating curve that is already flat.
+- Steam: cover the pot with a lid or a plate that has a hole for the rod, and read the air
+  temperature next to the lowest sensor. The models take room air around the whole rod; the plume
+  above boiling water is hotter and wet ([`derivations.md`](derivations.md), section 1).
 - `fit_start_s`: skip the first seconds of cooling, while the rod is just out of the water and the
   water film is being wiped off.
 - `fan_label`: when Week 1 and Week 2 use the same fan at the same setting and distance, give them the

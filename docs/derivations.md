@@ -41,6 +41,22 @@ time scale carries $\alpha$ and the shape carries $m$, fitting the whole transie
 (`fit_transient_rod`). The finite-volume solver (`fin_fv.py`) reproduces this series and the steady
 solutions with observed order 2.0 (`figures/verification/fin_solver.png`).
 
+**What the heat-loss model assumes about the set-up.** The rod stands upright in the pot, but the a priori
+$h(T)$ and the correlation-shaped fit use Churchill-Chu for a *horizontal* cylinder, applied locally
+with the room air as $T_\infty$. Two things in the real set-up depart from that and are not modelled:
+
+- A vertical rod of a few millimetres is a slender cylinder: its boundary layer grows along the rod
+  and is thicker than its radius, so the local $h$ depends on the height above the water and on
+  curvature (see C. O. Popiel, J. Wojtkowiak, K. Bober, *Exp. Therm. Fluid Sci.* 32 (2007) 607-613,
+  for slender vertical cylinders). The fitted $C_h$ absorbs the mean level, not this shape.
+- Above boiling water the lower centimetres sit in a plume of hot, saturated air, not in room air.
+  There $T_\infty$ is well above 25 °C and steam can condense on the rod, which *adds* heat. The
+  sensors at 1 and 2 cm, which carry most of the information on $m$, are the most affected.
+
+A lid or plate over the pot with a hole for the rod, and an air thermometer next to the lowest sensor,
+make both effects measurable; if they are not removed, the fitted $h$ and $C_h$ describe this
+set-up rather than free convection in room air, and the report should say so.
+
 ## 2. Cooling in air (lumped capacitance)
 
 For $Bi = h(V/A_s)/k < 0.1$ (here $10^{-3}$ to $10^{-2}$): $`C\,dT/dt = -A_s q''(T)`$, $C = mc$.
@@ -128,15 +144,19 @@ bottom conduction both sides scale with $k_c$, so the wet-bulb temperature does 
 speed (3.9 °C in dry 25 °C air); radiation and the table raise it, more so in still air.
 
 **Why it matters.** At 10 °C ethanol's vapour pressure is 40 % of its 25 °C value. Assuming the liquid
-stays at room temperature over-predicts the rate 2-3 times (`docs/design_estimates.md`).
+stays at room temperature over-predicts the rate 2.3 times in still air and 3.2-3.5 times with a fan
+(`docs/design_estimates.md`).
 
 ## 6. Liquid below the rim
 
 `recess_model = "stagnant_layer"` adds $h_r/D$ to $1/k_c$ (and $h_r/k_{air}$ to $1/h$). That treats the
-gas in the recess as stagnant, so it is an upper bound on the extra resistance. The 2D axisymmetric
-diffusion solution in still air (`diffusion2d.py`) gives a smaller effect than even the 1D stagnant-layer
-estimate (`figures/verification/dish_diffusion.png`). Flowing air ventilates a shallow recess further.
-Practical consequence: use a shallow dish filled near the rim.
+gas in the recess as a stagnant 1D layer, and it is not a bound either way. In still air the 2D
+axisymmetric diffusion solution (`diffusion2d.py`) slows evaporation slightly **more** than the 1D
+estimate: over a flush disk the flux concentrates at the edge, and that is exactly where the dry wall
+blocks it (rate 0.863 vs 0.887 of the flush rate at $h_r = 0.1R$, 0.596 vs 0.611 at $h_r = 0.5R$;
+`figures/verification/verification.json`, `figures/verification/dish_diffusion.png`). Flowing air
+ventilates a shallow recess, which works the other way. Practical consequence: use a shallow dish filled
+near the rim, so that the term stays small whichever way it errs.
 
 ## 7. Aqueous ethanol
 
