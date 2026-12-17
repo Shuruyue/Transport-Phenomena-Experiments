@@ -11,7 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 plt.rcParams.update({
-    # matplotlib's own font, the same on every machine: the figures redraw identically wherever they are rebuilt
+    # matplotlib's own font file, the same on every machine: a figure redrawn elsewhere shows the same text.
+    # Its pixels can still differ between platforms (text rasterization), so compare figures by eye or
+    # through the numbers in the results files, not byte for byte.
     "font.family": "DejaVu Sans",
     "figure.dpi": 110, "savefig.dpi": 160, "font.size": 10, "axes.grid": True,
     "grid.alpha": 0.3, "axes.spines.top": False, "axes.spines.right": False,

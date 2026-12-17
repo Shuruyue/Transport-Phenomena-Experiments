@@ -47,8 +47,10 @@ def stefan_run(st, amb, an, rng, syn, out, truth):
         z = d["z_mm"] * build.MM
     c, c_L, y_s = amb.P / (R * T), rho_L / ETHANOL.M, ETHANOL.psat(T) / amb.P
     fit = stefan.fit_stefan_tube(t, z, z0, c, c_L, y_s, 0.0)
-    # Monte Carlo: slope uncertainty and room temperature (P_sat changes ~6 %/K)
-    se_K = fit.K_ci95 / 1.96
+    # Monte Carlo: slope uncertainty and room temperature (P_sat changes ~6 %/K).
+    # The slope's standard error itself, not K_ci95 / 1.96: K_ci95 uses Student's t
+    # for the regression's few degrees of freedom (t = 2.11 for 19 readings).
+    se_K = fit.K_se
     D_mc = []
     for _ in range(an["monte_carlo_n"] * 10):
         Ti = T + T_UNC_K * rng.standard_normal()
@@ -172,11 +174,14 @@ def dish_run(run, cfg, amb, diff, an, rng, syn, out, fitted, truth):
                                       ETHANOL_WATER_NRTL, True, False, an["recess_model"], 0.02)
         res["water_uptake_max_g"] = float(wet.n_W.max() * WATER.M * 1e3)
         res["t_98pct_with_water_uptake_h"] = None if wet.stopped_at is None else wet.stopped_at / 3600
-        # Monte Carlo on the evaporation time
+        # Monte Carlo on the evaporation time. The multiplier and UA_bottom are drawn
+        # jointly from the fit covariance: the two are strongly anti-correlated (a
+        # faster k_c with less heat from the table fits the same data), and drawing
+        # them independently would pair values the data exclude.
         t98 = []
-        for _ in range(an["monte_carlo_n"]):
-            pm = max(0.05, mult + fit.stderr[0] * rng.standard_normal())
-            pu = max(0.0, UA + fit.stderr[1] * rng.standard_normal())
+        draws = rng.multivariate_normal(fit.values, fit.cov, size=an["monte_carlo_n"])
+        for pm, pu in draws:
+            pm, pu = max(0.05, pm), max(0.0, pu)
             ambi = replace(amb, T_inf=amb.T_inf + T_UNC_K * rng.standard_normal())
             r = ev.simulate_evaporation(long_t, n_E, 0.0, ambi.T_inf, replace(dish, UA_bottom=pu), ambi,
                                         mt_model(run, dish, pm), diff, Ideal(), False, False,
@@ -200,10 +205,12 @@ def dish_run(run, cfg, amb, diff, an, rng, syn, out, fitted, truth):
         dry = ev.simulate_evaporation(long_t, n_E, n_W, T0, fdish, replace(amb, RH=0.0), fmodel, diff,
                                       act, True, False, an["recess_model"], 0.02)
         m_pred = np.interp(t, pred.t, pred.mass)
+        # at t = 8 h exactly (the simulated span may be longer; if the liquid dried to
+        # 2 % before 8 h, the value at that moment)
         res.update({"multiplier_from": run["multiplier_from"], "multiplier": mult,
                     "rms_mass_error_g": float(np.sqrt(np.mean((m_pred - m) ** 2)) * 1e3),
-                    "residual_liquid_after_8h_g": float(pred.mass[-1] * 1e3),
-                    "x_E_after_8h": float(pred.x_E[-1])})
+                    "residual_liquid_after_8h_g": float(np.interp(8 * 3600, pred.t, pred.mass) * 1e3),
+                    "x_E_after_8h": float(np.interp(8 * 3600, pred.t, pred.x_E))})
         curves = [(raoult, ":", COLORS["alt"], "Raoult's law (γ = 1)"),
                   (dry, "--", COLORS["aux2"], "NRTL, dry air (no water uptake)"),
                   (pred, "-", COLORS["model"], f"NRTL + humid air, k_c from {run['multiplier_from']}")]

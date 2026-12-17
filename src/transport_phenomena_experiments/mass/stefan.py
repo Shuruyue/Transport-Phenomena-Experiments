@@ -51,6 +51,7 @@ class StefanFit:
     D: float  # m^2/s
     D_ci95: float  # from the slope only; property uncertainty via Monte Carlo
     K: float  # m^2/s
+    K_se: float  # standard error of the slope (the t-based K_ci95 = t(0.975, dof) * K_se)
     K_ci95: float
     intercept: float  # m^2, should be ~0 if z0 was read correctly
     intercept_ci95: float
@@ -65,7 +66,7 @@ def fit_stefan_tube(t, z, z0, c, c_L, y_s, y_inf):
     lf = fit_linear(t, y, through_origin=False)
     scale = 1.0 / (2.0 * (c / c_L) * log_factor(y_s, y_inf))
     return StefanFit(D=lf.slope * scale, D_ci95=lf.slope_ci95 * scale, K=lf.slope,
-                     K_ci95=lf.slope_ci95, intercept=lf.intercept,
+                     K_se=lf.slope_se, K_ci95=lf.slope_ci95, intercept=lf.intercept,
                      intercept_ci95=lf.intercept_ci95, r2=lf.r2, residuals=lf.residuals)
 
 

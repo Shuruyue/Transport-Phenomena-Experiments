@@ -14,11 +14,14 @@ physics differs (scientific-coding rule: shared code for shared parts):
     exponent n that the same correlation implies;
   * an optional recess resistance once the liquid sits below the rim,
         1/k_eff = 1/k_c + h_r / D,      1/h_eff = 1/h + h_r / k_air
-    ("stagnant_layer"). It treats the gas above the liquid as stagnant, so it is
-    an UPPER BOUND on the extra resistance: air flowing over a shallow dish
-    ventilates the recess, and even in still air the 2D diffusion solution
-    (diffusion2d.py) gives a smaller effect than the 1D layer. Use a shallow dish
-    filled close to the rim so this term stays small;
+    ("stagnant_layer"). It treats the gas above the liquid as a stagnant 1D
+    layer. It is NOT a bound either way: air flowing over a shallow dish
+    ventilates the recess (less resistance than the layer), while in still air
+    the 2D diffusion solution (diffusion2d.py) slows evaporation slightly MORE
+    than the 1D layer, because the wall blocks the flux that concentrates at the
+    edge of the liquid (rate 2-3 % below the 1D estimate for h_r/R = 0.05-0.5,
+    figures/verification/verification.json). Use a shallow dish filled close to
+    the rim so this term stays small;
   * the surface energy balance (evaporative cooling), h from Chilton-Colburn:
         (sum n_i M_i c_p,i + C_dish) dT_s/dt = (h_eff A + UA_b)(T_inf - T_s)
              + eps sigma A (T_sur^4 - T_s^4) - A sum N_i dH_vap,i

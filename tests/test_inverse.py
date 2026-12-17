@@ -24,7 +24,8 @@ AC, P = fin.pin_section(D)
 T_INF, T_B = 298.15, 373.15
 
 
-def within(fit, name, truth, k=2.5):
+def within(fit, name, truth, k=1.0):
+    """|fit - truth| inside k times the 95 % half-width (k = 1: inside the interval, as the README says)."""
     return abs(fit[name] - truth) <= k * fit.ci(name)
 
 
